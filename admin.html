@@ -262,15 +262,16 @@
             {sel:'', kind:'attr', attr:'data-country', label:'Код страны (латиницей, напр. turkey)'},
             {sel:'.tag', kind:'i18n', label:'Рубрика (страна/город)'},
             {sel:'h3', kind:'i18n', label:'Заголовок'},
-            {sel:'p', kind:'i18n', label:'Текст'},
-            {sel:'a', kind:'i18n', label:'Текст кнопки WhatsApp'}
+            {sel:'.cbody p', kind:'i18n', label:'Короткий текст (на карточке)'},
+            {sel:'.full-text', kind:'i18n', label:'Полный текст (открывается по клику; абзацы — Enter)'},
+            {sel:'a.btn', kind:'i18n', label:'Текст кнопки WhatsApp'}
           ],
           imageSel: '.photo-ph img',
           makeNew: () => {
             const div = document.createElement('div');
             div.className = 'pick-card';
             div.setAttribute('data-country','new');
-            div.innerHTML = '<div class="photo-ph"><img src="assets/images/stock-photo-1.webp" alt=""></div><div class="cbody"><span class="tag i18n" data-ru="СТРАНА" data-lv="VALSTS">СТРАНА</span><h3 class="i18n" data-ru="Новая подборка" data-lv="Jauna izlase">Новая подборка</h3><p class="i18n" data-ru="Текст" data-lv="Teksts">Текст</p><a href="https://wa.me/37120000000" target="_blank" rel="noopener" class="btn btn-ghost i18n" data-ru="Спросить в WhatsApp" data-lv="Jautāt WhatsApp">Спросить в WhatsApp</a></div>';
+            div.innerHTML = '<div class="photo-ph"><img src="assets/images/stock-photo-1.webp" alt=""></div><div class="cbody"><span class="tag i18n" data-ru="СТРАНА" data-lv="VALSTS">СТРАНА</span><h3 class="i18n" data-ru="Новая подборка" data-lv="Jauna izlase">Новая подборка</h3><p class="i18n" data-ru="Текст" data-lv="Teksts">Текст</p><span class="read-more i18n" data-ru="Читать →" data-lv="Lasīt →">Читать →</span><div class="full-text i18n" data-ru="" data-lv="" hidden></div><a href="https://wa.me/37120000000" target="_blank" rel="noopener" class="btn btn-ghost i18n" data-ru="Спросить в WhatsApp" data-lv="Jautāt WhatsApp">Спросить в WhatsApp</a></div>';
             return div;
           }
         }));
