@@ -155,6 +155,8 @@
   @media (max-width:860px){.card-grid{grid-template-columns:1fr 1fr;}}
   @media (max-width:560px){.card-grid{grid-template-columns:1fr;}}
   .card-hidden{display:none;}
+  .cat-hidden{display:none !important;}
+  .journal-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px;}
 
   /* Picks strip */
   .picks-strip{display:flex;gap:16px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity;}
@@ -364,8 +366,13 @@
     <div class="section-head">
       <p class="lead i18n" data-ru="Держим в курсе акций и новостей отелей, делимся интересными местами. Обновляем регулярно — заходите почитать без цели что-то забронировать прямо сейчас." data-lv="Turam jūs lietas kursā par akcijām un viesnīcu jaunumiem, dalāmies ar interesantām vietām. Atjaunojam regulāri — ieskatieties palasīt bez mērķa kaut ko rezervēt tieši tagad.">Держим в курсе акций и новостей отелей, делимся интересными местами. Обновляем регулярно — заходите почитать без цели что-то забронировать прямо сейчас.</p>
     </div>
+    <div class="journal-chips" id="journal-chips">
+      <button class="chip chip-active" data-jfilter="all"><span class="i18n" data-ru="Все" data-lv="Visi">Все</span></button>
+      <button class="chip" data-jfilter="news"><span class="i18n" data-ru="Новости" data-lv="Jaunumi">Новости</span></button>
+      <button class="chip" data-jfilter="inspiration"><span class="i18n" data-ru="Вдохновение" data-lv="Iedvesma">Вдохновение</span></button>
+    </div>
     <div class="card-grid">
-      <div class="content-card">
+      <div class="content-card" data-cat="news">
         <div class="photo-ph" id="ph-news1"><img src="assets/images/upload-1797028340878.webp" alt=""></div>
         <div class="cbody">
           <span class="tag i18n" data-ru="НОВОСТИ · 12 ДЕКАБРЯ" data-lv="JAUNUMI · 12. DECEMBRĪ">НОВОСТИ · 12 ДЕКАБРЯ</span>
@@ -387,7 +394,7 @@ Kūrortā ir atklāšanas akcija: brokastis un viena kultūras aktivitāte ir ie
 Есть стартовая акция: завтрак и одно культурное занятие включены при бронировании до 31 марта 2027 года на проживание до 22 декабря 2027 года. Декабрь–март — лучший сезон на Фукуоке. Подберём перелёт с удобной стыковкой, если напишете нам.</div>
         </div>
       </div>
-      <div class="content-card">
+      <div class="content-card" data-cat="inspiration">
         <div class="photo-ph" id="ph-insp1"><img src="assets/images/stock-photo-2.webp" alt=""></div>
         <div class="cbody">
           <span class="tag i18n" data-ru="ВДОХНОВЕНИЕ · КИТАЙ" data-lv="IEDVESMA · KĪNA">ВДОХНОВЕНИЕ · КИТАЙ</span>
@@ -403,7 +410,7 @@ Kūrortā ir atklāšanas akcija: brokastis un viena kultūras aktivitāte ir ie
 Для Китая это уже не просто магазин, а аттракцион: сюда идут фотографироваться и пробовать то, чего не найти дома. Ещё один повод присмотреться к Китаю: для граждан Латвии действует безвизовый режим для коротких поездок.</div>
         </div>
       </div>
-      <div class="content-card">
+      <div class="content-card" data-cat="news">
         <div class="photo-ph" id="ph-news2"><img src="assets/images/upload-1797029582295.webp" alt=""></div>
         <div class="cbody">
           <span class="tag i18n" data-ru="НОВОСТИ · 12 ДЕКАБРЯ" data-lv="ZIŅAS · 12. DECEMBRĪ">НОВОСТИ · 12 ДЕКАБРЯ</span>
@@ -419,7 +426,7 @@ Luksemburga ir lieliska vieta garajai nedēļas nogalei. Tur ir kompakta galvasp
 Люксембург хорош для длинных выходных: компактная столица с крепостью над ущельем, вина долины Мозеля и рядом Трир, Мец и Бельгийские Арденны. Билеты уже продаются на сайте Luxair. Поможем собрать поездку с отелем, если напишете нам в WhatsApp.</div>
         </div>
       </div>
-      <div class="content-card">
+      <div class="content-card" data-cat="news">
         <div class="photo-ph" id="ph-insp2"><img src="assets/images/upload-1797030501483.webp" alt=""></div>
         <div class="cbody">
           <span class="tag i18n" data-ru="НОВОСТИ · 12 ДЕКАБРЯ" data-lv="ZIŅAS · 12 DECEMBRĪ">НОВОСТИ · 12 ДЕКАБРЯ</span>
@@ -435,7 +442,7 @@ Lidosta nenorāda, kuri veikali ir slēgti un uz cik ilgu laiku. Aktuālo atvēr
 Какие именно точки закрыты и на сколько, аэропорт не уточняет. Актуальный список работающих магазинов есть на сайте riga-airport.com в разделе «Магазины в зоне вылета».</div>
         </div>
       </div>
-      <div class="content-card">
+      <div class="content-card" data-cat="news">
         <div class="photo-ph" id="ph-news3"><img src="assets/images/upload-1797030657697.webp" alt=""></div>
         <div class="cbody">
           <span class="tag i18n" data-ru="НОВОСТИ · 12 ДЕКАБРЯ" data-lv="JAUNUMI · 12. DECEMBRĪ">НОВОСТИ · 12 ДЕКАБРЯ</span>
@@ -451,7 +458,7 @@ Biļete maksā 70 dirhamus (apmēram 17,50 €). Viesiem no 60 gadu vecuma ieeja
 Билет стоит 70 дирхамов (около 17,50 €). Вход бесплатный для гостей старше 60 лет. Музей открыт с понедельника по четверг с 10:00 до 18:30, а с пятницы по воскресенье с 10:00 до 22:00. Между музеями Саадията каждые полчаса ходит бесплатный шаттл, так что в один день можно совместить Гуггенхайм и Лувр Абу-Даби. Соберём для вас тур с экскурсией по Абу-Даби, пишите нам в WhatsApp.</div>
         </div>
       </div>
-      <div class="content-card">
+      <div class="content-card" data-cat="inspiration">
         <div class="photo-ph" id="ph-insp3"><img src="assets/images/upload-1797031004661.webp" alt=""></div>
         <div class="cbody">
           <span class="tag i18n" data-ru="ВДОХНОВЕНИЕ · ПРАГА" data-lv="IEDVESMA · PRĀGA">ВДОХНОВЕНИЕ · ПРАГА</span>
@@ -467,7 +474,7 @@ Pēc plkst. 19:00 pa vēsturisko centru brauc divas ar gaismiņām izrotātas at
 По историческому центру после 19:00 ездят два мусоровоза, сплошь увешанные огнями. Они не только радуют прохожих, но и правда вывозят мусор. А в Дейвице, на площади Витезне, стоит пятиметровый светящийся олень. Из Риги в Прагу лететь меньше двух часов, так что это идеальная идея для рождественского уикенда.</div>
         </div>
       </div>
-      <div class="content-card card-hidden">
+      <div class="content-card card-hidden" data-cat="news">
         <div class="photo-ph"><img src="assets/images/stock-photo-7.webp" alt=""></div>
         <div class="cbody">
           <span class="tag i18n" data-ru="НОВОСТИ · 20 АВГУСТА" data-lv="JAUNUMI · 20. AUGUSTS">НОВОСТИ · 20 АВГУСТА</span>
@@ -475,7 +482,7 @@ Pēc plkst. 19:00 pa vēsturisko centru brauc divas ar gaismiņām izrotātas at
           <p class="i18n" data-ru="Добавилось направление — рассказываем, куда теперь лететь без пересадок." data-lv="Pievienots jauns galamērķis — stāstām, kur tagad lidot bez pārsēšanās.">Добавилось направление — рассказываем, куда теперь лететь без пересадок.</p>
         </div>
       </div>
-      <div class="content-card card-hidden">
+      <div class="content-card card-hidden" data-cat="inspiration">
         <div class="photo-ph"><img src="assets/images/stock-photo-3.webp" alt=""></div>
         <div class="cbody">
           <span class="tag i18n" data-ru="ВДОХНОВЕНИЕ · ВЬЕТНАМ" data-lv="IEDVESMA · VJETNAMA">ВДОХНОВЕНИЕ · ВЬЕТНАМ</span>
@@ -483,7 +490,7 @@ Pēc plkst. 19:00 pa vēsturisko centru brauc divas ar gaismiņām izrotātas at
           <p class="i18n" data-ru="Место без турпотока — пока туда добираются немногие." data-lv="Vieta bez tūristu plūsmas — pagaidām tur nokļūst maz cilvēku.">Место без турпотока — пока туда добираются немногие.</p>
         </div>
       </div>
-      <div class="content-card card-hidden">
+      <div class="content-card card-hidden" data-cat="news">
         <div class="photo-ph"><img src="assets/images/stock-photo-1.webp" alt=""></div>
         <div class="cbody">
           <span class="tag i18n" data-ru="НОВОСТИ · 15 АВГУСТА" data-lv="JAUNUMI · 15. AUGUSTS">НОВОСТИ · 15 АВГУСТА</span>
@@ -492,6 +499,7 @@ Pēc plkst. 19:00 pa vēsturisko centru brauc divas ar gaismiņām izrotātas at
         </div>
       </div>
     </div>
+    <p class="picks-note i18n" id="journal-empty" style="display:none;" data-ru="В этой рубрике пока нет публикаций." data-lv="Šajā rubrikā pagaidām nav publikāciju.">В этой рубрике пока нет публикаций.</p>
     <div style="text-align:center;margin-top:20px;">
       <button id="journal-more" class="btn btn-ghost i18n" data-ru="Показать ещё" data-lv="Rādīt vairāk">Показать ещё</button>
     </div>
@@ -744,6 +752,26 @@ Pēc plkst. 19:00 pa vēsturisko centru brauc divas ar gaismiņām izrotātas at
     });
   }
 
+
+  /* category filter for the Journal grid */
+  document.addEventListener('click', function(e){
+    var chip = e.target.closest('.journal-chips .chip');
+    if(!chip) return;
+    document.querySelectorAll('.journal-chips .chip').forEach(function(c){ c.classList.remove('chip-active'); });
+    chip.classList.add('chip-active');
+    var f = chip.getAttribute('data-jfilter');
+    document.querySelectorAll('#journal .card-hidden').forEach(function(el){
+      el.classList.remove('card-hidden'); el.classList.add('reveal','in-view');
+    });
+    var mb = document.getElementById('journal-more'); if(mb) mb.style.display = 'none';
+    var shown = 0;
+    document.querySelectorAll('#journal .content-card').forEach(function(card){
+      var ok = f === 'all' || card.getAttribute('data-cat') === f;
+      card.classList.toggle('cat-hidden', !ok);
+      if(ok) shown++;
+    });
+    var em = document.getElementById('journal-empty'); if(em) em.style.display = shown === 0 ? 'block' : 'none';
+  });
 
   /* journal article modal */
   var am = document.getElementById('article-modal');
