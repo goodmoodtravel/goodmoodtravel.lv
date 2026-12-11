@@ -606,9 +606,12 @@
       setStatus(statusEl, 'Сохраняю текст сайта…', 'busy');
       // refresh sha right before writing to avoid conflicts
       const fresh = await ghGetFile('index.html');
+      if(currentSha && fresh.sha !== currentSha){
+        throw new Error('Сайт был изменён на GitHub, пока эта страница была открыта (например, обновилась версия сайта). Чтобы не затереть чужие правки, сохранение остановлено. Скопируйте свои несохранённые тексты, нажмите «Обновить из GitHub» (или Ctrl/Cmd+Shift+R) и внесите правки заново.');
+      }
       const serialized = '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
-      await ghPutFile('index.html', b64EncodeUtf8(serialized), fresh.sha, 'Обновление текста сайта через админку');
-      currentSha = fresh.sha;
+      const res = await ghPutFile('index.html', b64EncodeUtf8(serialized), fresh.sha, 'Обновление текста сайта через админку');
+      currentSha = res.content.sha;
       setStatus(statusEl, 'Сохранено ✓ Сайт обновится в течение минуты.', 'ok');
     }catch(err){
       setStatus(statusEl, 'Ошибка: ' + err.message, 'err');
