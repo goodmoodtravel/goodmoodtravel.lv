@@ -300,6 +300,26 @@
           renumber: true
         }));
       }
+      if(sec === 'instagram'){
+        body.appendChild(buildSingleImage('Аватарка (как в Instagram) — загрузите свою фотографию профиля', '#instagram .ig-avatar img'));
+        body.appendChild(buildRepeatingGroup({
+          container: doc.querySelector('#instagram .ig-grid'),
+          itemSelector: '.ig-tile',
+          title: 'Выбранные посты (картинка + ссылка на пост)',
+          fields: [
+            {sel:'', kind:'attr', attr:'href', label:'Ссылка на пост (откройте пост в Instagram → скопируйте адрес из браузера)'}
+          ],
+          imageSel: 'img',
+          makeNew: () => {
+            const a = document.createElement('a');
+            a.className = 'ig-tile';
+            a.setAttribute('href', 'https://www.instagram.com/goodmoodtravel.lv/');
+            a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener');
+            a.innerHTML = '<img src="assets/images/stock-photo-1.webp" alt="" loading="lazy">';
+            return a;
+          }
+        }));
+      }
       if(sec === 'reviews'){
         body.appendChild(buildImagesOnlyGroup({
           container: doc.querySelector('#reviews .review-strip'),
@@ -470,6 +490,21 @@
     addRow.appendChild(addBtn);
     wrap.appendChild(addRow);
 
+    return wrap;
+  }
+
+  function buildSingleImage(title, sel){
+    const wrap = document.createElement('div');
+    wrap.style.marginTop = '14px';
+    wrap.innerHTML = '<b>' + title + '</b>';
+    const img = doc.querySelector(sel);
+    if(!img) return wrap;
+    const row = document.createElement('div'); row.className = 'img-row'; row.style.marginTop = '8px';
+    const prev = document.createElement('img'); prev.src = img.getAttribute('src'); row.appendChild(prev);
+    const fileInp = document.createElement('input'); fileInp.type = 'file'; fileInp.accept = 'image/*';
+    fileInp.addEventListener('change', () => handleImageUpload(fileInp, img, prev));
+    row.appendChild(fileInp);
+    wrap.appendChild(row);
     return wrap;
   }
 
