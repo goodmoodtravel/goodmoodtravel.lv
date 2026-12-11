@@ -166,7 +166,7 @@
     return 'other';
   }
 
-  const REPEAT_SELECTORS = '.content-card, .pick-card, .svc-card, .process-step, .review-shot, .filter-chips .chip';
+  const REPEAT_SELECTORS = '.content-card, .pick-card, .svc-card, .process-step, .review-shot, .filter-chips .chip, .journal-chips .chip';
 
   function isInRepeatingGroup(el){
     return !!el.closest(REPEAT_SELECTORS);
@@ -175,6 +175,7 @@
   // ---------- rendering ----------
   function render(){
     const groups = document.getElementById('groups');
+    const prevOpen = Array.from(groups.querySelectorAll('details')).map(d => d.open);
     groups.innerHTML = '';
 
     const bySection = {};
@@ -239,7 +240,8 @@
           itemSelector: '.content-card',
           title: 'Статьи журнала',
           fields: [
-            {sel:'.tag', kind:'i18n', label:'Рубрика/дата'},
+            {sel:'', kind:'attr', attr:'data-cat', label:'Рубрика для фильтра', options: () => chipOptions('#journal .journal-chips', 'data-jfilter')},
+            {sel:'.tag', kind:'i18n', label:'Подпись над заголовком (рубрика · дата)'},
             {sel:'h3', kind:'i18n', label:'Заголовок'},
             {sel:'.cbody p', kind:'i18n', label:'Короткий текст (на карточке)'},
             {sel:'.full-text', kind:'i18n', label:'Полный текст статьи (открывается по клику; абзацы — Enter)'}
@@ -248,10 +250,14 @@
           makeNew: () => {
             const div = document.createElement('div');
             div.className = 'content-card';
+            div.setAttribute('data-cat', 'news');
             div.innerHTML = '<div class="photo-ph"><img src="assets/images/stock-photo-1.webp" alt=""></div><div class="cbody"><span class="tag i18n" data-ru="НОВОСТИ" data-lv="JAUNUMI">НОВОСТИ</span><h3 class="i18n" data-ru="Новая статья" data-lv="Jauns raksts">Новая статья</h3><p class="i18n" data-ru="Текст статьи" data-lv="Raksta teksts">Текст статьи</p><span class="read-more i18n" data-ru="Читать →" data-lv="Lasīt →">Читать →</span><div class="full-text i18n" data-ru="" data-lv="" hidden></div></div>';
             return div;
           }
         }));
+      }
+      if(sec === 'journal'){
+        body.appendChild(buildChipsGroup({sel:'#journal .journal-chips', attr:'data-jfilter', title:'Рубрики-фильтры (кнопки над статьями)', ask:'рубрики'}));
       }
       if(sec === 'picks'){
         body.appendChild(buildRepeatingGroup({
@@ -259,7 +265,7 @@
           itemSelector: '.pick-card',
           title: 'Карточки подборок',
           fields: [
-            {sel:'', kind:'attr', attr:'data-country', label:'Код страны (латиницей, напр. turkey)'},
+            {sel:'', kind:'attr', attr:'data-country', label:'Страна для фильтра', options: () => chipOptions('#picks .filter-chips', 'data-filter')},
             {sel:'.tag', kind:'i18n', label:'Рубрика (страна/город)'},
             {sel:'h3', kind:'i18n', label:'Заголовок'},
             {sel:'.cbody p', kind:'i18n', label:'Короткий текст (на карточке)'},
@@ -275,7 +281,7 @@
             return div;
           }
         }));
-        body.appendChild(buildChipsGroup());
+        body.appendChild(buildChipsGroup({sel:'#picks .filter-chips', attr:'data-filter', title:'Фильтры стран (кнопки над подборками)', ask:'страны'}));
       }
       if(sec === 'process'){
         body.appendChild(buildRepeatingGroup({
@@ -311,7 +317,7 @@
       groups.appendChild(det);
     });
 
-    groups.querySelectorAll('details').forEach((d,i) => { if(i===0) d.open = true; });
+    groups.querySelectorAll('details').forEach((d,i) => { d.open = prevOpen.length ? !!prevOpen[i] : i===0; });
   }
 
   function buildFlatField(el, isNavPair, href, customLabel){
@@ -413,10 +419,21 @@
           if(f.kind === 'attr'){
             const fwrap = document.createElement('div'); fwrap.className = 'field';
             fwrap.innerHTML = '<label>' + f.label + '</label>';
-            const inp = document.createElement('input'); inp.type = 'text';
-            inp.value = targetEl.getAttribute(f.attr) || '';
-            inp.addEventListener('input', () => targetEl.setAttribute(f.attr, inp.value));
-            fwrap.appendChild(inp);
+            if(f.options){
+              const sel = document.createElement('select');
+              const cur = targetEl.getAttribute(f.attr) || '';
+              const opts = f.options();
+              if(cur && !opts.some(o => o.code === cur)) opts.push({code:cur, label:cur});
+              opts.forEach(o => { const op = document.createElement('option'); op.value = o.code; op.textContent = o.label; if(o.code===cur) op.selected = true; sel.appendChild(op); });
+              sel.addEventListener('change', () => targetEl.setAttribute(f.attr, sel.value));
+              sel.style.cssText = 'padding:8px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;';
+              fwrap.appendChild(sel);
+            } else {
+              const inp = document.createElement('input'); inp.type = 'text';
+              inp.value = targetEl.getAttribute(f.attr) || '';
+              inp.addEventListener('input', () => targetEl.setAttribute(f.attr, inp.value));
+              fwrap.appendChild(inp);
+            }
             card.appendChild(fwrap);
           } else if(f.kind === 'text'){
             const fwrap = document.createElement('div'); fwrap.className = 'field';
@@ -489,11 +506,16 @@
     return wrap;
   }
 
-  function buildChipsGroup(){
+  function chipOptions(sel, attr){
+    const c = doc.querySelector(sel); if(!c) return [];
+    return Array.from(c.querySelectorAll('.chip')).filter(ch => ch.getAttribute(attr) !== 'all').map(ch => ({code: ch.getAttribute(attr), label: (ch.querySelector('span')||ch).textContent.trim() || ch.getAttribute(attr)}));
+  }
+
+  function buildChipsGroup(cfg){
     const wrap = document.createElement('div');
     wrap.style.marginTop = '18px';
-    wrap.innerHTML = '<b>Фильтры стран (кнопки над подборками)</b>';
-    const container = doc.querySelector('#picks .filter-chips');
+    wrap.innerHTML = '<b>' + cfg.title + '</b>';
+    const container = doc.querySelector(cfg.sel);
     const holder = document.createElement('div'); holder.style.marginTop = '10px';
     wrap.appendChild(holder);
     if(!container) return wrap;
@@ -501,33 +523,36 @@
     function redraw(){
       holder.innerHTML = '';
       Array.from(container.querySelectorAll('.chip')).forEach(chip => {
-        const filter = chip.getAttribute('data-filter');
+        const filter = chip.getAttribute(cfg.attr);
         const span = chip.querySelector('span');
         const card = document.createElement('div'); card.className='item-card';
         const head = document.createElement('div'); head.className='item-head';
         head.innerHTML = '<b>Код: ' + filter + '</b>';
         if(filter !== 'all'){
           const delBtn = document.createElement('button'); delBtn.className='btn btn-small btn-danger'; delBtn.textContent='Удалить';
-          delBtn.addEventListener('click', () => { if(confirm('Удалить фильтр?')){ chip.remove(); redraw(); } });
+          delBtn.addEventListener('click', () => { if(confirm('Удалить кнопку-фильтр? Карточки с этим кодом останутся, но фильтр для них пропадёт.')){ chip.remove(); render(); } });
           head.appendChild(delBtn);
         }
         card.appendChild(head);
-        if(span) card.appendChild(buildFlatField(span, false));
+        if(span) card.appendChild(buildFlatField(span, false, null, 'Название кнопки'));
         holder.appendChild(card);
       });
     }
     redraw();
     const addBtn = document.createElement('button'); addBtn.className='btn'; addBtn.style.marginTop='8px';
-    addBtn.textContent = '+ Добавить фильтр';
+    addBtn.textContent = '+ Добавить кнопку-фильтр';
     addBtn.addEventListener('click', () => {
-      const code = prompt('Код страны латиницей (как в поле "Код страны" у карточек), напр. egypt:');
-      if(!code) return;
+      const name = prompt('Название ' + cfg.ask + ' по-русски (как будет на кнопке):');
+      if(!name) return;
+      let code = (prompt('Код латиницей без пробелов (для служебных целей), напр. hotels:', '') || '').toLowerCase().replace(/[^a-z0-9_-]/g,'');
+      if(!code) code = 'c' + Date.now();
       const chip = document.createElement('button');
       chip.className = 'chip';
-      chip.setAttribute('data-filter', code);
-      chip.innerHTML = '<span class="i18n" data-ru="' + code + '" data-lv="' + code + '">' + code + '</span>';
+      chip.setAttribute(cfg.attr, code);
+      const safe = name.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+      chip.innerHTML = '<span class="i18n" data-ru="' + safe + '" data-lv="' + safe + '">' + safe + '</span>';
       container.appendChild(chip);
-      redraw();
+      render();
     });
     wrap.appendChild(addBtn);
     return wrap;
