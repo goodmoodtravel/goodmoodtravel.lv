@@ -241,13 +241,14 @@
           fields: [
             {sel:'.tag', kind:'i18n', label:'Рубрика/дата'},
             {sel:'h3', kind:'i18n', label:'Заголовок'},
-            {sel:'p', kind:'i18n', label:'Текст'}
+            {sel:'.cbody p', kind:'i18n', label:'Короткий текст (на карточке)'},
+            {sel:'.full-text', kind:'i18n', label:'Полный текст статьи (открывается по клику; абзацы — Enter)'}
           ],
           imageSel: '.photo-ph img',
           makeNew: () => {
             const div = document.createElement('div');
             div.className = 'content-card';
-            div.innerHTML = '<div class="photo-ph"><img src="assets/images/stock-photo-1.webp" alt=""></div><div class="cbody"><span class="tag i18n" data-ru="НОВОСТИ" data-lv="JAUNUMI">НОВОСТИ</span><h3 class="i18n" data-ru="Новая статья" data-lv="Jauns raksts">Новая статья</h3><p class="i18n" data-ru="Текст статьи" data-lv="Raksta teksts">Текст статьи</p></div>';
+            div.innerHTML = '<div class="photo-ph"><img src="assets/images/stock-photo-1.webp" alt=""></div><div class="cbody"><span class="tag i18n" data-ru="НОВОСТИ" data-lv="JAUNUMI">НОВОСТИ</span><h3 class="i18n" data-ru="Новая статья" data-lv="Jauns raksts">Новая статья</h3><p class="i18n" data-ru="Текст статьи" data-lv="Raksta teksts">Текст статьи</p><span class="read-more i18n" data-ru="Читать →" data-lv="Lasīt →">Читать →</span><div class="full-text i18n" data-ru="" data-lv="" hidden></div></div>';
             return div;
           }
         }));
@@ -312,11 +313,11 @@
     groups.querySelectorAll('details').forEach((d,i) => { if(i===0) d.open = true; });
   }
 
-  function buildFlatField(el, isNavPair, href){
+  function buildFlatField(el, isNavPair, href, customLabel){
     const wrap = document.createElement('div');
     wrap.className = 'field';
     const label = document.createElement('label');
-    label.textContent = (el.tagName.toLowerCase()) + (el.className ? ' · ' + el.className.replace('i18n','').replace('i18n-ph','').trim() : '');
+    label.textContent = customLabel || (el.tagName.toLowerCase()) + (el.className ? ' · ' + el.className.replace('i18n','').replace('i18n-ph','').trim() : '');
     wrap.appendChild(label);
     const pair = document.createElement('div');
     pair.className = 'pair';
@@ -425,7 +426,7 @@
             fwrap.appendChild(inp);
             card.appendChild(fwrap);
           } else if(f.kind === 'i18n'){
-            card.appendChild(buildFlatField(targetEl, false));
+            card.appendChild(buildFlatField(targetEl, false, null, f.label));
           }
         });
         itemsHolder.appendChild(card);
