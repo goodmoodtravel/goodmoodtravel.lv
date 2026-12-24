@@ -239,18 +239,22 @@
           container: doc.querySelector('#journal .card-grid'),
           itemSelector: '.content-card',
           title: 'Статьи журнала',
+          sortAttr: 'data-date',
           fields: [
+            {sel:'', kind:'date', attr:'data-date', label:'Дата публикации'},
             {sel:'', kind:'attr', attr:'data-cat', label:'Рубрика для фильтра', options: () => chipOptions('#journal .journal-chips', 'data-jfilter')},
             {sel:'.tag', kind:'i18n', label:'Подпись над заголовком (рубрика · дата)'},
             {sel:'h3', kind:'i18n', label:'Заголовок'},
             {sel:'.cbody p', kind:'i18n', label:'Короткий текст (на карточке)'},
-            {sel:'.full-text', kind:'i18n', label:'Полный текст статьи (открывается по клику; абзацы — Enter)'}
+            {sel:'.full-text', kind:'i18n', label:'Полный текст статьи (открывается по клику; абзацы — Enter)'},
+            {sel:'.gallery', kind:'photos', label:'Дополнительные фото (листаются в открытой статье)'}
           ],
           imageSel: '.photo-ph img',
           makeNew: () => {
             const div = document.createElement('div');
             div.className = 'content-card';
             div.setAttribute('data-cat', 'news');
+            { const t = new Date(); div.setAttribute('data-date', t.getFullYear() + '-' + String(t.getMonth()+1).padStart(2,'0') + '-' + String(t.getDate()).padStart(2,'0')); }
             div.innerHTML = '<div class="photo-ph"><img src="assets/images/stock-photo-1.webp" alt=""></div><div class="cbody"><span class="tag i18n" data-ru="НОВОСТИ" data-lv="JAUNUMI">НОВОСТИ</span><h3 class="i18n" data-ru="Новая статья" data-lv="Jauns raksts">Новая статья</h3><p class="i18n" data-ru="Текст статьи" data-lv="Raksta teksts">Текст статьи</p><span class="read-more i18n" data-ru="Читать →" data-lv="Lasīt →">Читать →</span><div class="full-text i18n" data-ru="" data-lv="" hidden></div></div>';
             return div;
           }
@@ -269,7 +273,8 @@
             {sel:'.tag', kind:'i18n', label:'Рубрика (страна/город)'},
             {sel:'h3', kind:'i18n', label:'Заголовок'},
             {sel:'.cbody p', kind:'i18n', label:'Короткий текст (на карточке)'},
-            {sel:'.full-text', kind:'i18n', label:'Полный текст (открывается по клику; абзацы — Enter)'},
+            {sel:'.full-text', kind:'i18n', label:'Вступление подборки (открывается по клику; абзацы — Enter)'},
+            {sel:'', kind:'slides'},
             {sel:'a.btn', kind:'i18n', label:'Текст кнопки WhatsApp'}
           ],
           imageSel: '.photo-ph img',
@@ -398,6 +403,11 @@
 
     function redrawItems(){
       itemsHolder.innerHTML = '';
+      if(cfg.sortAttr){
+        Array.from(cfg.container.querySelectorAll(cfg.itemSelector)).map((el,i) => ({el,i,d:el.getAttribute(cfg.sortAttr)||''}))
+          .sort((x,y) => x.d < y.d ? 1 : x.d > y.d ? -1 : x.i - y.i)
+          .forEach(o => cfg.container.appendChild(o.el));
+      }
       const items = Array.from(cfg.container.querySelectorAll(cfg.itemSelector));
       items.forEach((itemEl, idx) => {
         const card = document.createElement('div');
@@ -423,7 +433,7 @@
             const row = document.createElement('div');
             row.className = 'img-row';
             const prev = document.createElement('img');
-            prev.src = img.getAttribute('src');
+            prev.src = thumbSrc(img.getAttribute('src'));
             row.appendChild(prev);
             const fileInp = document.createElement('input');
             fileInp.type = 'file'; fileInp.accept = 'image/*';
@@ -434,8 +444,27 @@
         }
 
         cfg.fields.forEach(f => {
+          if(f.kind === 'photos'){
+            card.appendChild(buildPhotoList(() => ensureChild(itemEl, f.sel, f.sel.replace('.',''), {hidden: ''}), f.label));
+            return;
+          }
+          if(f.kind === 'slides'){ card.appendChild(buildSlidesEditor(itemEl)); return; }
           const targetEl = f.sel ? itemEl.querySelector(f.sel) : itemEl;
           if(!targetEl) return;
+          if(f.kind === 'date'){
+            const fw = document.createElement('div'); fw.className = 'field';
+            fw.innerHTML = '<label>' + f.label + '</label>';
+            const inp = document.createElement('input'); inp.type = 'date';
+            inp.value = targetEl.getAttribute(f.attr) || '';
+            inp.style.cssText = 'padding:8px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;';
+            inp.addEventListener('change', () => { targetEl.setAttribute(f.attr, inp.value); });
+            fw.appendChild(inp);
+            const hn = document.createElement('div'); hn.className = 'hint';
+            hn.textContent = 'По этой дате статьи выстраиваются на сайте: новые вверху. После смены даты нажмите «Сохранить на сайт» — порядок обновится.';
+            fw.appendChild(hn);
+            card.appendChild(fw);
+            return;
+          }
           if(f.kind === 'attr'){
             const fwrap = document.createElement('div'); fwrap.className = 'field';
             fwrap.innerHTML = '<label>' + f.label + '</label>';
@@ -500,7 +529,7 @@
     const img = doc.querySelector(sel);
     if(!img) return wrap;
     const row = document.createElement('div'); row.className = 'img-row'; row.style.marginTop = '8px';
-    const prev = document.createElement('img'); prev.src = img.getAttribute('src'); row.appendChild(prev);
+    const prev = document.createElement('img'); prev.src = thumbSrc(img.getAttribute('src')); row.appendChild(prev);
     const fileInp = document.createElement('input'); fileInp.type = 'file'; fileInp.accept = 'image/*';
     fileInp.addEventListener('change', () => handleImageUpload(fileInp, img, prev));
     row.appendChild(fileInp);
@@ -520,7 +549,7 @@
         const card = document.createElement('div'); card.className = 'item-card';
         const img = itemEl.querySelector('img');
         const row = document.createElement('div'); row.className = 'img-row';
-        const prev = document.createElement('img'); prev.src = img.getAttribute('src'); row.appendChild(prev);
+        const prev = document.createElement('img'); prev.src = thumbSrc(img.getAttribute('src')); row.appendChild(prev);
         const fileInp = document.createElement('input'); fileInp.type='file'; fileInp.accept='image/*';
         fileInp.addEventListener('change', () => handleImageUpload(fileInp, img, prev));
         row.appendChild(fileInp);
@@ -593,33 +622,135 @@
     return wrap;
   }
 
+  const previewByPath = {};
+  let uploadSeq = 0;
+  function thumbSrc(p){ return previewByPath[p] || p; }
+  function processImageFile(file){
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = reject;
+      reader.onload = function(){
+        const image = new Image();
+        image.onerror = reject;
+        image.onload = function(){
+          const maxW = 1600;
+          const scale = Math.min(1, maxW / image.width);
+          const w = Math.round(image.width * scale), h = Math.round(image.height * scale);
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(image, 0, 0, w, h);
+          canvas.toBlob(function(blob){
+            const fname = 'assets/images/upload-' + Date.now() + '-' + (uploadSeq++) + '.webp';
+            blob.arrayBuffer().then(buf => {
+              pendingImageUploads.push({path: fname, b64: arrayBufferToBase64(buf)});
+              const url = URL.createObjectURL(blob);
+              previewByPath[fname] = url;
+              resolve({path: fname, url});
+            });
+          }, 'image/webp', 0.85);
+        };
+        image.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
   function handleImageUpload(fileInp, imgEl, prevEl){
     const file = fileInp.files[0];
     if(!file) return;
-    const reader = new FileReader();
-    reader.onload = function(){
-      const image = new Image();
-      image.onload = function(){
-        const maxW = 1600;
-        const scale = Math.min(1, maxW / image.width);
-        const w = Math.round(image.width * scale), h = Math.round(image.height * scale);
-        const canvas = document.createElement('canvas');
-        canvas.width = w; canvas.height = h;
-        canvas.getContext('2d').drawImage(image, 0, 0, w, h);
-        canvas.toBlob(function(blob){
-          const fname = 'assets/images/upload-' + Date.now() + '.webp';
-          blob.arrayBuffer().then(buf => {
-            const b64 = arrayBufferToBase64(buf);
-            pendingImageUploads.push({path: fname, b64});
-            imgEl.setAttribute('src', fname);
-            prevEl.src = URL.createObjectURL(blob);
-          });
-        }, 'image/webp', 0.85);
-      };
-      image.src = reader.result;
-    };
-    reader.readAsDataURL(file);
+    processImageFile(file).then(r => { imgEl.setAttribute('src', r.path); prevEl.src = r.url; });
   }
+
+  // list of extra photos inside a container element (gallery of an article, photos of a hotel)
+  function buildPhotoList(getContainer, label){
+    const wrap = document.createElement('div');
+    wrap.className = 'field';
+    wrap.innerHTML = '<label>' + label + '</label>';
+    const holder = document.createElement('div');
+    holder.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;';
+    wrap.appendChild(holder);
+    function redraw(){
+      holder.innerHTML = '';
+      const c = getContainer();
+      Array.from(c.querySelectorAll('img')).forEach(im => {
+        const cell = document.createElement('div');
+        cell.style.cssText = 'position:relative;width:64px;height:64px;';
+        const t = document.createElement('img');
+        t.src = thumbSrc(im.getAttribute('src'));
+        t.style.cssText = 'width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);';
+        const x = document.createElement('button');
+        x.textContent = '×'; x.title = 'Убрать фото';
+        x.style.cssText = 'position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:1px solid var(--err);background:#fff;color:var(--err);cursor:pointer;line-height:1;padding:0;';
+        x.addEventListener('click', () => { im.remove(); redraw(); });
+        cell.appendChild(t); cell.appendChild(x); holder.appendChild(cell);
+      });
+      if(!holder.children.length){ holder.innerHTML = '<span class="hint">Фото пока нет</span>'; }
+    }
+    redraw();
+    const inp = document.createElement('input');
+    inp.type = 'file'; inp.accept = 'image/*'; inp.multiple = true;
+    inp.addEventListener('change', async () => {
+      const files = Array.from(inp.files);
+      for(const f of files){
+        const r = await processImageFile(f);
+        const im = doc.createElement('img');
+        im.setAttribute('src', r.path); im.setAttribute('alt', ''); im.setAttribute('loading', 'lazy');
+        getContainer().appendChild(im);
+      }
+      inp.value = '';
+      redraw();
+    });
+    wrap.appendChild(inp);
+    const hint = document.createElement('div');
+    hint.className = 'hint'; hint.textContent = 'Можно выбрать сразу несколько фото. Порядок — как загружены.';
+    wrap.appendChild(hint);
+    return wrap;
+  }
+
+  function ensureChild(parent, selector, className, extraAttrs){
+    let el = parent.querySelector(selector);
+    if(!el){
+      el = doc.createElement('div'); el.className = className;
+      Object.keys(extraAttrs || {}).forEach(k => el.setAttribute(k, extraAttrs[k]));
+      parent.appendChild(el);
+    }
+    return el;
+  }
+
+  // hotels / positions inside a "подборка"
+  function buildSlidesEditor(itemEl){
+    const wrap = document.createElement('div');
+    wrap.className = 'field';
+    wrap.innerHTML = '<label>Позиции подборки (отели и т.п.) — листаются кнопками 1, 2, 3…</label>';
+    const holder = document.createElement('div');
+    wrap.appendChild(holder);
+    const getSlides = () => ensureChild(itemEl, '.slides', 'slides', {hidden: ''});
+    function redraw(){
+      holder.innerHTML = '';
+      Array.from(getSlides().querySelectorAll('.slide')).forEach((sl, idx) => {
+        const card = document.createElement('div'); card.className = 'item-card';
+        const head = document.createElement('div'); head.className = 'item-head';
+        head.innerHTML = '<b>Позиция ' + (idx+1) + '</b>';
+        const del = document.createElement('button'); del.className = 'btn btn-small btn-danger'; del.textContent = 'Удалить';
+        del.addEventListener('click', () => { if(confirm('Удалить эту позицию?')){ sl.remove(); redraw(); } });
+        head.appendChild(del); card.appendChild(head);
+        const t = sl.querySelector('.s-title'), x = sl.querySelector('.s-text');
+        if(t) card.appendChild(buildFlatField(t, false, null, 'Название (например, отель)'));
+        if(x) card.appendChild(buildFlatField(x, false, null, 'Описание'));
+        card.appendChild(buildPhotoList(() => ensureChild(sl, '.s-photos', 's-photos'), 'Фото этой позиции'));
+        holder.appendChild(card);
+      });
+    }
+    redraw();
+    const add = document.createElement('button'); add.className = 'btn'; add.textContent = '+ Добавить позицию';
+    add.addEventListener('click', () => {
+      const sl = doc.createElement('div'); sl.className = 'slide';
+      sl.innerHTML = '<div class="s-photos"></div><h4 class="s-title i18n" data-ru="Название отеля" data-lv="Viesnīcas nosaukums">Название отеля</h4><div class="s-text i18n" data-ru="Описание" data-lv="Apraksts">Описание</div>';
+      getSlides().appendChild(sl); redraw();
+    });
+    wrap.appendChild(add);
+    return wrap;
+  }
+
   function arrayBufferToBase64(buf){
     let bin = ''; const bytes = new Uint8Array(buf); const chunk = 0x8000;
     for(let i=0;i<bytes.length;i+=chunk) bin += String.fromCharCode.apply(null, bytes.subarray(i,i+chunk));

@@ -245,6 +245,22 @@
 .am-text a{color:var(--pink);}
 .am-close{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:none;background:rgba(255,255,255,.92);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2);}
 @media (max-width:640px){.am-body{padding:18px 18px 26px;}.am-title{font-size:21px;}}
+.sl{position:relative;overflow:hidden;background:var(--bg-soft);}
+.sl-track{display:flex;transition:transform .35s ease;}
+.sl-track img{flex:none;width:100%;aspect-ratio:3/2;object-fit:cover;display:block;user-select:none;}
+.sl-prev,.sl-next{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:none;background:rgba(255,255,255,.92);font-size:24px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+.sl-prev{left:10px;}.sl-next{right:10px;}
+.sl-dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px;pointer-events:none;}
+.sl-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.6);display:block;box-shadow:0 0 0 1px rgba(0,0,0,.15);}
+.sl-dots i.on{background:#fff;transform:scale(1.25);}
+.am-pager{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:28px 0 16px;padding-top:22px;border-top:1px solid var(--line);}
+.am-pager-label{font-family:var(--font-head);font-size:12px;font-weight:700;color:var(--ink-soft);margin-right:6px;}
+.am-pager button{min-width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg-soft);font-family:var(--font-head);font-weight:700;font-size:14px;cursor:pointer;color:var(--ink);}
+.am-pager button.on{background:var(--pink);border-color:var(--pink);color:#fff;}
+.am-slide .sl{border-radius:var(--radius-md);}
+.am-slide h4{font-family:var(--font-head);font-size:20px;line-height:1.25;margin:16px 0 8px;}
+.am-slide .am-stext{font-size:15.5px;line-height:1.65;white-space:pre-line;}
+@media (max-width:640px){.am-slide h4{font-size:18px;}}
 </style>
 </head>
 <body>
@@ -377,7 +393,7 @@
       <button class="chip" data-jfilter="inspiration"><span class="i18n" data-ru="Вдохновение" data-lv="Iedvesma">Вдохновение</span></button>
     </div>
     <div class="card-grid">
-      <div class="content-card" data-cat="news">
+      <div class="content-card" data-cat="news" data-date="2026-12-12">
         <div class="photo-ph" id="ph-news1"><img src="assets/images/upload-1797028340878.webp" alt=""></div>
         <div class="cbody">
           <span class="tag i18n" data-ru="НОВОСТИ · 12 ДЕКАБРЯ" data-lv="JAUNUMI · 12. DECEMBRĪ">НОВОСТИ · 12 ДЕКАБРЯ</span>
@@ -399,7 +415,7 @@ Kūrortā ir atklāšanas akcija: brokastis un viena kultūras aktivitāte ir ie
 Есть стартовая акция: завтрак и одно культурное занятие включены при бронировании до 31 марта 2027 года на проживание до 22 декабря 2027 года. Декабрь–март — лучший сезон на Фукуоке. Подберём перелёт с удобной стыковкой, если напишете нам.</div>
         </div>
       </div>
-      <div class="content-card" data-cat="inspiration">
+      <div class="content-card" data-cat="inspiration" data-date="2026-12-12">
         <div class="photo-ph" id="ph-insp1"><img src="assets/images/upload-1797031713466.webp" alt=""></div>
         <div class="cbody">
           <span class="tag i18n" data-ru="ВДОХНОВЕНИЕ · КИТАЙ" data-lv="IEDVESMA · KĪNA">ВДОХНОВЕНИЕ · КИТАЙ</span>
@@ -415,7 +431,7 @@ Kūrortā ir atklāšanas akcija: brokastis un viena kultūras aktivitāte ir ie
 Для Китая это уже не просто магазин, а аттракцион: сюда идут фотографироваться и пробовать то, чего не найти дома. Ещё один повод присмотреться к Китаю: для граждан Латвии действует безвизовый режим для коротких поездок.</div>
         </div>
       </div>
-      <div class="content-card" data-cat="news">
+      <div class="content-card" data-cat="news" data-date="2026-12-12">
         <div class="photo-ph" id="ph-news2"><img src="assets/images/upload-1797029582295.webp" alt=""></div>
         <div class="cbody">
           <span class="tag i18n" data-ru="НОВОСТИ · 12 ДЕКАБРЯ" data-lv="ZIŅAS · 12. DECEMBRĪ">НОВОСТИ · 12 ДЕКАБРЯ</span>
@@ -431,7 +447,7 @@ Luksemburga ir lieliska vieta garajai nedēļas nogalei. Tur ir kompakta galvasp
 Люксембург хорош для длинных выходных: компактная столица с крепостью над ущельем, вина долины Мозеля и рядом Трир, Мец и Бельгийские Арденны. Билеты уже продаются на сайте Luxair. Поможем собрать поездку с отелем, если напишете нам в WhatsApp.</div>
         </div>
       </div>
-      <div class="content-card" data-cat="news">
+      <div class="content-card" data-cat="news" data-date="2026-12-12">
         <div class="photo-ph" id="ph-insp2"><img src="assets/images/upload-1797030501483.webp" alt=""></div>
         <div class="cbody">
           <span class="tag i18n" data-ru="НОВОСТИ · 12 ДЕКАБРЯ" data-lv="ZIŅAS · 12 DECEMBRĪ">НОВОСТИ · 12 ДЕКАБРЯ</span>
@@ -447,7 +463,7 @@ Lidosta nenorāda, kuri veikali ir slēgti un uz cik ilgu laiku. Aktuālo atvēr
 Какие именно точки закрыты и на сколько, аэропорт не уточняет. Актуальный список работающих магазинов есть на сайте riga-airport.com в разделе «Магазины в зоне вылета».</div>
         </div>
       </div>
-      <div class="content-card" data-cat="news">
+      <div class="content-card" data-cat="news" data-date="2026-12-12">
         <div class="photo-ph" id="ph-news3"><img src="assets/images/upload-1797030657697.webp" alt=""></div>
         <div class="cbody">
           <span class="tag i18n" data-ru="НОВОСТИ · 12 ДЕКАБРЯ" data-lv="JAUNUMI · 12. DECEMBRĪ">НОВОСТИ · 12 ДЕКАБРЯ</span>
@@ -463,7 +479,7 @@ Biļete maksā 70 dirhamus (apmēram 17,50 €). Viesiem no 60 gadu vecuma ieeja
 Билет стоит 70 дирхамов (около 17,50 €). Вход бесплатный для гостей старше 60 лет. Музей открыт с понедельника по четверг с 10:00 до 18:30, а с пятницы по воскресенье с 10:00 до 22:00. Между музеями Саадията каждые полчаса ходит бесплатный шаттл, так что в один день можно совместить Гуггенхайм и Лувр Абу-Даби. Соберём для вас тур с экскурсией по Абу-Даби, пишите нам в WhatsApp.</div>
         </div>
       </div>
-      <div class="content-card" data-cat="inspiration">
+      <div class="content-card" data-cat="inspiration" data-date="2026-12-12">
         <div class="photo-ph" id="ph-insp3"><img src="assets/images/upload-1797031004661.webp" alt=""></div>
         <div class="cbody">
           <span class="tag i18n" data-ru="ВДОХНОВЕНИЕ · ПРАГА" data-lv="IEDVESMA · PRĀGA">ВДОХНОВЕНИЕ · ПРАГА</span>
@@ -482,7 +498,7 @@ Pēc plkst. 19:00 pa vēsturisko centru brauc divas ar gaismiņām izrotātas at
       
       
       
-    <div class="content-card" data-cat="news"><div class="photo-ph"><img src="assets/images/upload-1798135071606.webp" alt=""></div><div class="cbody"><span class="tag i18n" data-ru="НОВОСТИ · 20 ДЕКАБРЯ" data-lv="JAUNUMI · 20. DECEMBRĪ">НОВОСТИ · 20 ДЕКАБРЯ</span><h3 class="i18n" data-ru="Египет: с 1 января виза подорожает до 33 долларов" data-lv="Ēģipte: no 1. janvāra vīza maksās 33 dolārus">Египет: с 1 января виза подорожает до 33 долларов</h3><p class="i18n" data-ru="Если летите в Египет после Нового года, приготовьте на визу чуть больше." data-lv="Ja pēc Jaunā gada lidojat uz Ēģipti, vīzai atlieciet mazliet vairāk naudas. ">Если летите в Египет после Нового года, приготовьте на визу чуть больше.</p><span class="read-more i18n" data-ru="Читать →" data-lv="Lasīt →">Читать →</span><div class="full-text i18n" data-ru="С 1 января 2027 года однократная туристическая виза в аэропорту подорожает с 30 до 33 долларов (около 31 €). Причина — фиксированный сбор в составе визы: он вырастет с 12 до 15 долларов.
+    <div class="content-card" data-cat="news" data-date="2026-12-20"><div class="photo-ph"><img src="assets/images/upload-1798135071606.webp" alt=""></div><div class="cbody"><span class="tag i18n" data-ru="НОВОСТИ · 20 ДЕКАБРЯ" data-lv="JAUNUMI · 20. DECEMBRĪ">НОВОСТИ · 20 ДЕКАБРЯ</span><h3 class="i18n" data-ru="Египет: с 1 января виза подорожает до 33 долларов" data-lv="Ēģipte: no 1. janvāra vīza maksās 33 dolārus">Египет: с 1 января виза подорожает до 33 долларов</h3><p class="i18n" data-ru="Если летите в Египет после Нового года, приготовьте на визу чуть больше." data-lv="Ja pēc Jaunā gada lidojat uz Ēģipti, vīzai atlieciet mazliet vairāk naudas. ">Если летите в Египет после Нового года, приготовьте на визу чуть больше.</p><span class="read-more i18n" data-ru="Читать →" data-lv="Lasīt →">Читать →</span><div class="full-text i18n" data-ru="С 1 января 2027 года однократная туристическая виза в аэропорту подорожает с 30 до 33 долларов (около 31 €). Причина — фиксированный сбор в составе визы: он вырастет с 12 до 15 долларов.
 
 В Хургаде порядок пока прежний: визу покупают по прилёте, до паспортного контроля. Возьмите наличные доллары, лучше без сдачи. В аэропорту Каира уже работает цифровая виза с QR-кодом, с сервисным сбором 6 долларов она будет стоить 39 долларов. В Хургаде её планируют ввести с 1 июля, но даты ещё могут измениться.
 
@@ -494,7 +510,7 @@ Lidojat tuvākajās nedēļās un vēlaties visu precizēt? Rakstiet mums WhatsA
 
 В Хургаде порядок пока прежний: визу покупают по прилёте, до паспортного контроля. Возьмите наличные доллары, лучше без сдачи. В аэропорту Каира уже работает цифровая виза с QR-кодом, с сервисным сбором 6 долларов она будет стоить 39 долларов. В Хургаде её планируют ввести с 1 июля, но даты ещё могут измениться.
 
-Летите в ближайшие недели и хотите всё уточнить? Напишите нам в WhatsApp.</div></div></div><div class="content-card" data-cat="news"><div class="photo-ph"><img src="assets/images/upload-1798137683513.webp" alt=""></div><div class="cbody"><span class="tag i18n" data-ru="НОВОСТИ · 20 ДЕКАБРЯ" data-lv="JAUNUMI · 20. DECEMBRĪ">НОВОСТИ · 20 ДЕКАБРЯ</span><h3 class="i18n" data-ru="Мальдивы — лучшее направление мира: итоги World Travel Awards 2026" data-lv="Maldīvija ir pasaules labākais galamērķis: World Travel Awards 2026 rezultāti">Мальдивы — лучшее направление мира: итоги World Travel Awards 2026</h3><p class="i18n" data-ru="Куда поехать, если хочется только самого лучшего? Ответ дала World Travel Awards, одна из самых известных премий в мире туризма." data-lv="Kurp doties, ja gribas tikai pašu labāko? Atbildi sniedz World Travel Awards, viena no pazīstamākajām balvām tūrisma pasaulē.">Куда поехать, если хочется только самого лучшего? Ответ дала World Travel Awards, одна из самых известных премий в мире туризма.</p><span class="read-more i18n" data-ru="Читать →" data-lv="Lasīt →">Читать →</span><div class="full-text i18n" data-ru="Победителей 2026 года назвали 12 декабря на церемонии в национальном парке Серенгети в Танзании. Лучшим направлением мира стали Мальдивы.
+Летите в ближайшие недели и хотите всё уточнить? Напишите нам в WhatsApp.</div></div></div><div class="content-card" data-cat="news" data-date="2026-12-20"><div class="photo-ph"><img src="assets/images/upload-1798137683513.webp" alt=""></div><div class="cbody"><span class="tag i18n" data-ru="НОВОСТИ · 20 ДЕКАБРЯ" data-lv="JAUNUMI · 20. DECEMBRĪ">НОВОСТИ · 20 ДЕКАБРЯ</span><h3 class="i18n" data-ru="Мальдивы — лучшее направление мира: итоги World Travel Awards 2026" data-lv="Maldīvija ir pasaules labākais galamērķis: World Travel Awards 2026 rezultāti">Мальдивы — лучшее направление мира: итоги World Travel Awards 2026</h3><p class="i18n" data-ru="Куда поехать, если хочется только самого лучшего? Ответ дала World Travel Awards, одна из самых известных премий в мире туризма." data-lv="Kurp doties, ja gribas tikai pašu labāko? Atbildi sniedz World Travel Awards, viena no pazīstamākajām balvām tūrisma pasaulē.">Куда поехать, если хочется только самого лучшего? Ответ дала World Travel Awards, одна из самых известных премий в мире туризма.</p><span class="read-more i18n" data-ru="Читать →" data-lv="Lasīt →">Читать →</span><div class="full-text i18n" data-ru="Победителей 2026 года назвали 12 декабря на церемонии в национальном парке Серенгети в Танзании. Лучшим направлением мира стали Мальдивы.
 
 Лучший остров — Мадейра, лучшее пляжное направление — Алгарве, лучший город — Хошимин. Для короткой поездки лучше всех Лиссабон, а лучшим новым направлением стал Котор в Черногории.
 
@@ -527,7 +543,7 @@ labākā aviokompānija — Qatar Airways, labākā lidosta — Honkonga." hidde
 лучший семейный курорт — Domes Lake Algarve (Португалия);
 лучший курорт для медового месяца — One&amp;Only The Palm в Дубае;
 лучший тематический парк — Ferrari World, лучший аквапарк — Yas Waterworld (оба в Абу-Даби);
-лучшая авиакомпания — Qatar Airways, лучший аэропорт — Гонконг.</div></div></div><div class="content-card" data-cat="news"><div class="photo-ph"><img src="assets/images/upload-1798137877359.webp" alt=""></div><div class="cbody"><span class="tag i18n" data-ru="НОВОСТИ · 20 ДЕКАБРЯ" data-lv="JAUNUMI · 20. DECEMBRĪ">НОВОСТИ · 20 ДЕКАБРЯ</span><h3 class="i18n" data-ru="Португалия: забастовки в Ryanair, easyJet и метро на Новый год" data-lv="Portugāle: Ryanair, easyJet un metro streiki gadumijā">Португалия: забастовки в Ryanair, easyJet и метро на Новый год</h3><p class="i18n" data-ru="Новый год в Лиссабоне, Порту или на Мадейре — отличная идея, но с запасом времени. На праздники там объявили сразу несколько забастовок:" data-lv="Jaunais gads Lisabonā, Portu vai Madeirā ir lieliska doma, tikai atvēliet ceļam vairāk laika. Svētkos tur izsludināti vairāki streiki:">Новый год в Лиссабоне, Порту или на Мадейре — отличная идея, но с запасом времени. На праздники там объявили сразу несколько забастовок:</p><span class="read-more i18n" data-ru="Читать →" data-lv="Lasīt →">Читать →</span><div class="full-text i18n" data-ru="27–28 декабря: наземный персонал, который обслуживает рейсы Ryanair. С 25 декабря по 31 января он же отказывается от сверхурочной работы. На Мадейре это может затронуть 24 рейса;
+лучшая авиакомпания — Qatar Airways, лучший аэропорт — Гонконг.</div></div></div><div class="content-card" data-cat="news" data-date="2026-12-20"><div class="photo-ph"><img src="assets/images/upload-1798137877359.webp" alt=""></div><div class="cbody"><span class="tag i18n" data-ru="НОВОСТИ · 20 ДЕКАБРЯ" data-lv="JAUNUMI · 20. DECEMBRĪ">НОВОСТИ · 20 ДЕКАБРЯ</span><h3 class="i18n" data-ru="Португалия: забастовки в Ryanair, easyJet и метро на Новый год" data-lv="Portugāle: Ryanair, easyJet un metro streiki gadumijā">Португалия: забастовки в Ryanair, easyJet и метро на Новый год</h3><p class="i18n" data-ru="Новый год в Лиссабоне, Порту или на Мадейре — отличная идея, но с запасом времени. На праздники там объявили сразу несколько забастовок:" data-lv="Jaunais gads Lisabonā, Portu vai Madeirā ir lieliska doma, tikai atvēliet ceļam vairāk laika. Svētkos tur izsludināti vairāki streiki:">Новый год в Лиссабоне, Порту или на Мадейре — отличная идея, но с запасом времени. На праздники там объявили сразу несколько забастовок:</p><span class="read-more i18n" data-ru="Читать →" data-lv="Lasīt →">Читать →</span><div class="full-text i18n" data-ru="27–28 декабря: наземный персонал, который обслуживает рейсы Ryanair. С 25 декабря по 31 января он же отказывается от сверхурочной работы. На Мадейре это может затронуть 24 рейса;
 30 декабря – 3 января: бортпроводники easyJet, в расписании 293 рейса из Порту и Лиссабона;
 31 декабря: метро Лиссабона, целые сутки. По нему обычно едут и в аэропорт;
 с 31 декабря до 2 января: метро Порту, затем частичная забастовка до 9 января.
@@ -539,7 +555,7 @@ Daļa reisu notiks jebkurā gadījumā: Portugālē noteikts obligāto reisu min
 30 декабря – 3 января: бортпроводники easyJet, в расписании 293 рейса из Порту и Лиссабона;
 31 декабря: метро Лиссабона, целые сутки. По нему обычно едут и в аэропорт;
 с 31 декабря до 2 января: метро Порту, затем частичная забастовка до 9 января.
-Часть рейсов выполнят в любом случае: в Португалии установили обязательный минимум, 86 рейсов Ryanair и 118 рейсов easyJet (обновлено 24.12). Остальные могут отменить, но и это пока не решено. Проверяйте статус рейса в приложении авиакомпании, а трансфер в аэропорт на 31 декабря закажите заранее.</div></div></div><div class="content-card" data-cat="news"><div class="photo-ph"><img src="assets/images/upload-1798138064551.webp" alt=""></div><div class="cbody"><span class="tag i18n" data-ru="НОВОСТИ" data-lv="JAUNUMI">НОВОСТИ</span><h3 class="i18n" data-ru="Лучшее блюдо мира — турецкий бейти-кебаб" data-lv="Pasaules labākais ēdiens ir turku Beyti kebabs">Лучшее блюдо мира — турецкий бейти-кебаб</h3><p class="i18n" data-ru="Не пицца и не суши. Первое место в новом рейтинге TasteAtlas занял турецкий бейти-кебаб с оценкой 4,61. " data-lv="Ne pica un ne suši. Jaunajā TasteAtlas reitingā pirmo vietu ieguvis turku Beyti kebabs ar vērtējumu 4,61. ">Не пицца и не суши. Первое место в новом рейтинге TasteAtlas занял турецкий бейти-кебаб с оценкой 4,61. </p><span class="read-more i18n" data-ru="Читать →" data-lv="Lasīt →">Читать →</span><div class="full-text i18n" data-ru="Неаполитанская пицца вторая (4,59), на третьем месте нигири с тунцом из Японии.
+Часть рейсов выполнят в любом случае: в Португалии установили обязательный минимум, 86 рейсов Ryanair и 118 рейсов easyJet (обновлено 24.12). Остальные могут отменить, но и это пока не решено. Проверяйте статус рейса в приложении авиакомпании, а трансфер в аэропорт на 31 декабря закажите заранее.</div></div></div><div class="content-card" data-cat="news" data-date="2026-12-21"><div class="photo-ph"><img src="assets/images/upload-1798138064551.webp" alt=""></div><div class="cbody"><span class="tag i18n" data-ru="НОВОСТИ" data-lv="JAUNUMI">НОВОСТИ</span><h3 class="i18n" data-ru="Лучшее блюдо мира — турецкий бейти-кебаб" data-lv="Pasaules labākais ēdiens ir turku Beyti kebabs">Лучшее блюдо мира — турецкий бейти-кебаб</h3><p class="i18n" data-ru="Не пицца и не суши. Первое место в новом рейтинге TasteAtlas занял турецкий бейти-кебаб с оценкой 4,61. " data-lv="Ne pica un ne suši. Jaunajā TasteAtlas reitingā pirmo vietu ieguvis turku Beyti kebabs ar vērtējumu 4,61. ">Не пицца и не суши. Первое место в новом рейтинге TasteAtlas занял турецкий бейти-кебаб с оценкой 4,61. </p><span class="read-more i18n" data-ru="Читать →" data-lv="Lasīt →">Читать →</span><div class="full-text i18n" data-ru="Неаполитанская пицца вторая (4,59), на третьем месте нигири с тунцом из Японии.
 
 У блюда есть автор. В 1961 году стамбульский ресторатор Бейти Гюлер подсмотрел приём у мясника в Швейцарии, а дома завернул филе ягнёнка в тонкие полоски жира и поджарил на углях. Вариант из рубленого мяса, который подают по всей Турции, появился позже.
 
@@ -551,13 +567,13 @@ Pasaules virtuvju vidū pirmās trīs vietas ieņem Itālija, Grieķija un Portu
 
 У блюда есть автор. В 1961 году стамбульский ресторатор Бейти Гюлер подсмотрел приём у мясника в Швейцарии, а дома завернул филе ягнёнка в тонкие полоски жира и поджарил на углях. Вариант из рубленого мяса, который подают по всей Турции, появился позже.
 
-Среди кухонь мира первые три места у Италии, Греции и Португалии, Турция четвёртая. А лучшие города для гурманов — Токио, Париж и Стамбул. </div></div></div><div class="content-card" data-cat="inspiration"><div class="photo-ph"><img src="assets/images/upload-1798138648464.webp" alt=""></div><div class="cbody"><span class="tag i18n" data-ru="ВДОХНОВЕНИЕ · САУДОВСКАЯ АРАВИЯ" data-lv="IEDVESMA · SAŪDA ARĀBIJA">ВДОХНОВЕНИЕ · САУДОВСКАЯ АРАВИЯ</span><h3 class="i18n" data-ru="Самый красивый отель мира спрятан внутри скалы" data-lv="Pasaules skaistākā viesnīca paslēpta klintī">Самый красивый отель мира спрятан внутри скалы</h3><p class="i18n" data-ru="Его почти не видно, пока не подъедешь вплотную. Desert Rock Resort в горах Хиджаз буквально вырезан в граните." data-lv="To gandrīz nepamana, kamēr nepiebrauc pavisam klāt. Desert Rock Resort Hidžāzas kalnos ir burtiski izcirsta granītā.">Его почти не видно, пока не подъедешь вплотную. Desert Rock Resort в горах Хиджаз буквально вырезан в граните.</p><span class="read-more i18n" data-ru="Читать →" data-lv="Lasīt →">Читать →</span><div class="full-text i18n" data-ru="10 декабря в штаб-квартире ЮНЕСКО в Париже он получил премию Prix Versailles как самый красивый отель мира 2026 года.
+Среди кухонь мира первые три места у Италии, Греции и Португалии, Турция четвёртая. А лучшие города для гурманов — Токио, Париж и Стамбул. </div></div></div><div class="content-card" data-cat="inspiration" data-date="2026-12-22"><div class="photo-ph"><img src="assets/images/upload-1798138648464.webp" alt=""></div><div class="cbody"><span class="tag i18n" data-ru="ВДОХНОВЕНИЕ · САУДОВСКАЯ АРАВИЯ" data-lv="IEDVESMA · SAŪDA ARĀBIJA">ВДОХНОВЕНИЕ · САУДОВСКАЯ АРАВИЯ</span><h3 class="i18n" data-ru="Самый красивый отель мира спрятан внутри скалы" data-lv="Pasaules skaistākā viesnīca paslēpta klintī">Самый красивый отель мира спрятан внутри скалы</h3><p class="i18n" data-ru="Его почти не видно, пока не подъедешь вплотную. Desert Rock Resort в горах Хиджаз буквально вырезан в граните." data-lv="To gandrīz nepamana, kamēr nepiebrauc pavisam klāt. Desert Rock Resort Hidžāzas kalnos ir burtiski izcirsta granītā.">Его почти не видно, пока не подъедешь вплотную. Desert Rock Resort в горах Хиджаз буквально вырезан в граните.</p><span class="read-more i18n" data-ru="Читать →" data-lv="Lasīt →">Читать →</span><div class="full-text i18n" data-ru="10 декабря в штаб-квартире ЮНЕСКО в Париже он получил премию Prix Versailles как самый красивый отель мира 2026 года.
 
 Здесь всего 54 виллы и 10 сьютов, у каждого свой бассейн. Часть номеров стоит на вершинах скал, часть уходит внутрь горы. Архитекторы вдохновлялись набатеями, теми самыми, кто высек в скалах Петру. Камень, который вынули при строительстве, пустили в дело тут же, а прохладу создаёт сама скала." data-lv="10. decembrī UNESCO galvenajā mītnē Parīzē tā saņēma Prix Versailles balvu kā pasaules skaistākā viesnīca 2026. gadā.
 
 Te ir tikai 54 villas un 10 luksusa numuri, katram savs baseins. Daļa numuru atrodas klinšu virsotnēs, daļa iesniedzas kalnā. Arhitekti iedvesmojušies no nabatejiem, tiem pašiem, kas klintīs izcirta Petru. Būvniecībā izņemtais akmens izmantots turpat uz vietas, un ēkas dzesē arī bez liela enerģijas patēriņa." hidden="">10 декабря в штаб-квартире ЮНЕСКО в Париже он получил премию Prix Versailles как самый красивый отель мира 2026 года.
 
-Здесь всего 54 виллы и 10 сьютов, у каждого свой бассейн. Часть номеров стоит на вершинах скал, часть уходит внутрь горы. Архитекторы вдохновлялись набатеями, теми самыми, кто высек в скалах Петру. Камень, который вынули при строительстве, пустили в дело тут же, а прохладу создаёт сама скала.</div></div></div><div class="content-card" data-cat="inspiration"><div class="photo-ph"><img src="assets/images/upload-1798139012060.webp" alt=""></div><div class="cbody"><span class="tag i18n" data-ru="ВДОХНОВЕНИЕ · ШВЕЦИЯ" data-lv="IEDVESMA · ZVIEDRIJA">ВДОХНОВЕНИЕ · ШВЕЦИЯ</span><h3 class="i18n" data-ru="Отель, который весной утекает обратно в реку" data-lv="Viesnīca, kas pavasarī aiztek atpakaļ upē">Отель, который весной утекает обратно в реку</h3><p class="i18n" data-ru="В апреле этот отель просто растает. А пока в шведском Юккасъярви, в 200 км за Полярным кругом, работает 37-й по счёту Icehotel." data-lv="Pavasarī šī viesnīca vienkārši izkusīs. Bet pagaidām Zviedrijas ciemā Jukasjervi, 200 km aiz polārā loka, durvis vērusi jau 37. Icehotel.">В апреле этот отель просто растает. А пока в шведском Юккасъярви, в 200 км за Полярным кругом, работает 37-й по счёту Icehotel.</p><span class="read-more i18n" data-ru="Читать →" data-lv="Lasīt →">Читать →</span><div class="full-text i18n" data-ru="Каждую зиму его строят заново изо льда реки Турне.
+Здесь всего 54 виллы и 10 сьютов, у каждого свой бассейн. Часть номеров стоит на вершинах скал, часть уходит внутрь горы. Архитекторы вдохновлялись набатеями, теми самыми, кто высек в скалах Петру. Камень, который вынули при строительстве, пустили в дело тут же, а прохладу создаёт сама скала.</div></div></div><div class="content-card" data-cat="inspiration" data-date="2026-12-23"><div class="photo-ph"><img src="assets/images/upload-1798139012060.webp" alt=""></div><div class="cbody"><span class="tag i18n" data-ru="ВДОХНОВЕНИЕ · ШВЕЦИЯ" data-lv="IEDVESMA · ZVIEDRIJA">ВДОХНОВЕНИЕ · ШВЕЦИЯ</span><h3 class="i18n" data-ru="Отель, который весной утекает обратно в реку" data-lv="Viesnīca, kas pavasarī aiztek atpakaļ upē">Отель, который весной утекает обратно в реку</h3><p class="i18n" data-ru="В апреле этот отель просто растает. А пока в шведском Юккасъярви, в 200 км за Полярным кругом, работает 37-й по счёту Icehotel." data-lv="Pavasarī šī viesnīca vienkārši izkusīs. Bet pagaidām Zviedrijas ciemā Jukasjervi, 200 km aiz polārā loka, durvis vērusi jau 37. Icehotel.">В апреле этот отель просто растает. А пока в шведском Юккасъярви, в 200 км за Полярным кругом, работает 37-й по счёту Icehotel.</p><span class="read-more i18n" data-ru="Читать →" data-lv="Lasīt →">Читать →</span><div class="full-text i18n" data-ru="Каждую зиму его строят заново изо льда реки Турне.
 
 В этом сезоне над ним работал 31 художник из 14 стран. Они создали 12 новых арт-сьютов: в одном живёт колония императорских пингвинов, есть и ледяной бассейн. В номерах от −5 до −8 °C. Спят на ледяных кроватях с матрасами и оленьими шкурами, в тёплых спальных мешках, а утром приносят горячий морс из брусники.
 
@@ -569,7 +585,7 @@ Nakts ledus numurā diviem ar brokastīm janvārī maksā no 585 €, mākslas n
 
 В этом сезоне над ним работал 31 художник из 14 стран. Они создали 12 новых арт-сьютов: в одном живёт колония императорских пингвинов, есть и ледяной бассейн. В номерах от −5 до −8 °C. Спят на ледяных кроватях с матрасами и оленьими шкурами, в тёплых спальных мешках, а утром приносят горячий морс из брусники.
 
-Ночь в ледяном номере на двоих с завтраком в январе — от 585 €, в арт-сьюте — от 762 €. Рядом есть и обычные тёплые номера, от 347 €, поэтому многие берут одну ночь во льду и пару ночей в тепле. Ледяная часть открыта до 10 апреля. </div></div></div><div class="content-card" data-cat="news"><div class="photo-ph"><img src="assets/images/upload-1798139127928.webp" alt=""></div><div class="cbody"><span class="tag i18n" data-ru="ВДОХНОВЕНИЕ· ЧЕРОНОГОРИЯ" data-lv="IEDVESMA · MELNKALNE">ВДОХНОВЕНИЕ· ЧЕРОНОГОРИЯ</span><h3 class="i18n" data-ru="Котор — лучшее новое направление мира" data-lv="Kotora — pasaules labākais jaunais galamērķis">Котор — лучшее новое направление мира</h3><p class="i18n" data-ru="Фьорд на юге Европы? Почти. Бока-Которский залив глубоко врезается в горы, а в самом его конце за крепостными стенами стоит средневековый Котор." data-lv="Fjords Eiropas dienvidos? Gandrīz. Kotoras līcis dziļi iegriežas kalnos, un pašā tā galā aiz cietokšņa mūriem slēpjas viduslaiku pilsēta Kotora. ">Фьорд на юге Европы? Почти. Бока-Которский залив глубоко врезается в горы, а в самом его конце за крепостными стенами стоит средневековый Котор.</p><span class="read-more i18n" data-ru="Читать →" data-lv="Lasīt →">Читать →</span><div class="full-text i18n" data-ru="World Travel Awards назвала его лучшим новым туристическим направлением мира, результат опубликован на сайте премии.
+Ночь в ледяном номере на двоих с завтраком в январе — от 585 €, в арт-сьюте — от 762 €. Рядом есть и обычные тёплые номера, от 347 €, поэтому многие берут одну ночь во льду и пару ночей в тепле. Ледяная часть открыта до 10 апреля. </div></div></div><div class="content-card" data-cat="news" data-date="2026-12-24"><div class="photo-ph"><img src="assets/images/upload-1798139127928.webp" alt=""></div><div class="cbody"><span class="tag i18n" data-ru="ВДОХНОВЕНИЕ· ЧЕРОНОГОРИЯ" data-lv="IEDVESMA · MELNKALNE">ВДОХНОВЕНИЕ· ЧЕРОНОГОРИЯ</span><h3 class="i18n" data-ru="Котор — лучшее новое направление мира" data-lv="Kotora — pasaules labākais jaunais galamērķis">Котор — лучшее новое направление мира</h3><p class="i18n" data-ru="Фьорд на юге Европы? Почти. Бока-Которский залив глубоко врезается в горы, а в самом его конце за крепостными стенами стоит средневековый Котор." data-lv="Fjords Eiropas dienvidos? Gandrīz. Kotoras līcis dziļi iegriežas kalnos, un pašā tā galā aiz cietokšņa mūriem slēpjas viduslaiku pilsēta Kotora. ">Фьорд на юге Европы? Почти. Бока-Которский залив глубоко врезается в горы, а в самом его конце за крепостными стенами стоит средневековый Котор.</p><span class="read-more i18n" data-ru="Читать →" data-lv="Lasīt →">Читать →</span><div class="full-text i18n" data-ru="World Travel Awards назвала его лучшим новым туристическим направлением мира, результат опубликован на сайте премии.
 
 Что здесь делать: бродить по каменным улочкам Старого города, где живут знаменитые которские кошки, подняться к крепости Святого Иоанна ради вида на залив, доплыть на лодке до островка Госпа-од-Шкрпьела у Пераста. Старый Котор и залив входят в список ЮНЕСКО.
 
@@ -581,7 +597,7 @@ Vislabāk braukt no maija līdz oktobrim, bet sezonas sākumā un beigās te ir 
 
 Что здесь делать: бродить по каменным улочкам Старого города, где живут знаменитые которские кошки, подняться к крепости Святого Иоанна ради вида на залив, доплыть на лодке до островка Госпа-од-Шкрпьела у Пераста. Старый Котор и залив входят в список ЮНЕСКО.
 
-Ехать лучше с мая по октябрь, а в начале и конце сезона здесь меньше людей и круизных лайнеров. Думаете о лете-2027? Напишите нам, подберём отель у залива или на пляжах Будвы.</div></div></div><div class="content-card" data-cat="news"><div class="photo-ph"><img src="assets/images/upload-1798139398246.webp" alt=""></div><div class="cbody"><span class="tag i18n" data-ru="ВДОХНОВЕНИЕ · ВЬЕТНАМ" data-lv="IEDVESMA · VJETNAMA">ВДОХНОВЕНИЕ · ВЬЕТНАМ</span><h3 class="i18n" data-ru="Хошимин — лучший город мира-2026" data-lv="Hošimina — 2026. gada labākā pilsēta pasaulē">Хошимин — лучший город мира-2026</h3><p class="i18n" data-ru="Шумный, жаркий, с миллионами мотобайков, и всё равно лучший. World Travel Awards назвала Хошимин (бывший Сайгон) лучшим городским направлением мира." data-lv="Trokšņaina, karsta, ar miljoniem motociklu un tomēr labākā. World Travel Awards nosauca Hošiminu (kādreizējo Saigonu) par pasaules labāko pilsētas galamērķi.">Шумный, жаркий, с миллионами мотобайков, и всё равно лучший. World Travel Awards назвала Хошимин (бывший Сайгон) лучшим городским направлением мира.</p><span class="read-more i18n" data-ru="Читать →" data-lv="Lasīt →">Читать →</span><div class="full-text i18n" data-ru="Вьетнам в целом победил как лучшее направление с богатым историческим наследием. Оба результата есть на официальном сайте премии.
+Ехать лучше с мая по октябрь, а в начале и конце сезона здесь меньше людей и круизных лайнеров. Думаете о лете-2027? Напишите нам, подберём отель у залива или на пляжах Будвы.</div></div></div><div class="content-card" data-cat="news" data-date="2026-12-24"><div class="photo-ph"><img src="assets/images/upload-1798139398246.webp" alt=""></div><div class="cbody"><span class="tag i18n" data-ru="ВДОХНОВЕНИЕ · ВЬЕТНАМ" data-lv="IEDVESMA · VJETNAMA">ВДОХНОВЕНИЕ · ВЬЕТНАМ</span><h3 class="i18n" data-ru="Хошимин — лучший город мира-2026" data-lv="Hošimina — 2026. gada labākā pilsēta pasaulē">Хошимин — лучший город мира-2026</h3><p class="i18n" data-ru="Шумный, жаркий, с миллионами мотобайков, и всё равно лучший. World Travel Awards назвала Хошимин (бывший Сайгон) лучшим городским направлением мира." data-lv="Trokšņaina, karsta, ar miljoniem motociklu un tomēr labākā. World Travel Awards nosauca Hošiminu (kādreizējo Saigonu) par pasaules labāko pilsētas galamērķi.">Шумный, жаркий, с миллионами мотобайков, и всё равно лучший. World Travel Awards назвала Хошимин (бывший Сайгон) лучшим городским направлением мира.</p><span class="read-more i18n" data-ru="Читать →" data-lv="Lasīt →">Читать →</span><div class="full-text i18n" data-ru="Вьетнам в целом победил как лучшее направление с богатым историческим наследием. Оба результата есть на официальном сайте премии.
 
 За что его любят: французская колониальная архитектура рядом с небоскрёбом Landmark 81, рынок Бен Тхань с уличной едой, тоннели Кути за городом и кофе по-вьетнамски на каждом углу. Отсюда удобно лететь на пляжи Фукуока или ехать в дельту Меконга.
 
@@ -777,11 +793,12 @@ Labākais laiks ir sausā sezona, no decembra līdz aprīlim. Vēlaties pāris d
 <div class="article-modal" id="article-modal" aria-hidden="true">
   <div class="am-box" role="dialog" aria-modal="true">
     <button class="am-close" id="am-close" aria-label="Close">×</button>
-    <img class="am-img" id="am-img" src="" alt="">
+    <div id="am-media"></div>
     <div class="am-body">
       <span class="am-tag" id="am-tag"></span>
       <h2 class="am-title" id="am-title"></h2>
       <div class="am-text" id="am-text"></div>
+      <div id="am-slides"></div>
       <a class="btn btn-primary am-cta" id="am-cta" href="#" target="_blank" rel="noopener" style="display:none"></a>
     </div>
   </div>
@@ -847,6 +864,17 @@ Labākais laiks ir sausā sezona, no decembra līdz aprīlim. Vēlaties pāris d
   }
 
 
+  /* Journal: newest first (by data-date); first 6 shown, the rest behind "Показать ещё" */
+  (function(){
+    var grid = document.querySelector('#journal .card-grid'); if(!grid) return;
+    var cs = Array.prototype.slice.call(grid.querySelectorAll('.content-card'));
+    cs.map(function(c,i){ return {c:c,i:i}; }).sort(function(a,b){
+      var x = a.c.getAttribute('data-date') || '', y = b.c.getAttribute('data-date') || '';
+      return x < y ? 1 : x > y ? -1 : a.i - b.i;
+    }).forEach(function(o,n){ grid.appendChild(o.c); o.c.classList.toggle('card-hidden', n >= 6); });
+    var mb = document.getElementById('journal-more'); if(mb && cs.length <= 6) mb.style.display = 'none';
+  })();
+
   /* category filter for the Journal grid */
   document.addEventListener('click', function(e){
     var chip = e.target.closest('.journal-chips .chip');
@@ -877,25 +905,93 @@ Labākais laiks ir sausā sezona, no decembra līdz aprīlim. Vēlaties pāris d
     if(!el) return '';
     return el.getAttribute('data-' + amLang()) || el.getAttribute('data-ru') || '';
   }
+  function mkSlider(urls){
+    var box = document.createElement('div'); box.className = 'sl';
+    var track = document.createElement('div'); track.className = 'sl-track';
+    urls.forEach(function(u){ var im = document.createElement('img'); im.src = u; im.alt = ''; im.draggable = false; track.appendChild(im); });
+    box.appendChild(track);
+    if(urls.length > 1){
+      var i = 0, dots = document.createElement('div'); dots.className = 'sl-dots';
+      urls.forEach(function(){ dots.appendChild(document.createElement('i')); });
+      var prev = document.createElement('button'); prev.className = 'sl-prev'; prev.type = 'button'; prev.setAttribute('aria-label','Prev'); prev.innerHTML = '&#8249;';
+      var next = document.createElement('button'); next.className = 'sl-next'; next.type = 'button'; next.setAttribute('aria-label','Next'); next.innerHTML = '&#8250;';
+      var go = function(n){
+        i = (n + urls.length) % urls.length;
+        track.style.transform = 'translateX(-' + (i * 100) + '%)';
+        for(var d = 0; d < dots.children.length; d++) dots.children[d].className = d === i ? 'on' : '';
+      };
+      prev.addEventListener('click', function(e){ e.stopPropagation(); go(i - 1); });
+      next.addEventListener('click', function(e){ e.stopPropagation(); go(i + 1); });
+      var sx = null;
+      box.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive:true});
+      box.addEventListener('touchend', function(e){
+        if(sx === null) return;
+        var dx = e.changedTouches[0].clientX - sx; sx = null;
+        if(Math.abs(dx) > 40) go(dx < 0 ? i + 1 : i - 1);
+      });
+      box.appendChild(prev); box.appendChild(next); box.appendChild(dots); go(0);
+    }
+    return box;
+  }
+  function amAttr(el, sel){
+    var x = sel ? el.querySelector(sel) : el;
+    if(!x) return '';
+    return x.getAttribute('data-' + amLang()) || x.getAttribute('data-ru') || '';
+  }
+  var amSlide = 0;
   function amFill(){
     if(!amCard) return;
-    var img = amCard.querySelector('.photo-ph img');
-    var im = document.getElementById('am-img');
-    im.src = img ? img.getAttribute('src') : '';
-    im.style.display = img ? 'block' : 'none';
+    var urls = [];
+    var main = amCard.querySelector('.photo-ph img');
+    if(main) urls.push(main.getAttribute('src'));
+    amCard.querySelectorAll('.gallery img').forEach(function(im){ urls.push(im.getAttribute('src')); });
+    var media = document.getElementById('am-media'); media.innerHTML = '';
+    if(urls.length) media.appendChild(mkSlider(urls));
     document.getElementById('am-tag').innerHTML = amGet('.tag');
     document.getElementById('am-title').innerHTML = amGet('h3');
     document.getElementById('am-text').innerHTML = amGet('.full-text') || amGet('.cbody p');
+    var holder = document.getElementById('am-slides'); holder.innerHTML = '';
+    var slides = amCard.querySelectorAll('.slides .slide');
+    if(slides.length){
+      if(amSlide >= slides.length) amSlide = 0;
+      var pager = document.createElement('div'); pager.className = 'am-pager';
+      var panel = document.createElement('div'); panel.className = 'am-slide';
+      var show = function(n){
+        amSlide = (n + slides.length) % slides.length;
+        Array.prototype.forEach.call(pager.querySelectorAll('button[data-n]'), function(b){ b.className = (+b.getAttribute('data-n') === amSlide) ? 'on' : ''; });
+        var sl = slides[amSlide]; panel.innerHTML = '';
+        var ph = []; sl.querySelectorAll('.s-photos img').forEach(function(im){ ph.push(im.getAttribute('src')); });
+        if(ph.length) panel.appendChild(mkSlider(ph));
+        var t = document.createElement('h4'); t.innerHTML = amAttr(sl, '.s-title'); panel.appendChild(t);
+        var x = document.createElement('div'); x.className = 'am-stext'; x.innerHTML = amAttr(sl, '.s-text'); panel.appendChild(x);
+      };
+      var pb = document.createElement('button'); pb.type = 'button'; pb.innerHTML = '&#8249;'; pb.addEventListener('click', function(){ show(amSlide - 1); }); pager.appendChild(pb);
+      for(var n = 0; n < slides.length; n++){
+        (function(n){
+          var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-n', n); b.textContent = n + 1;
+          b.addEventListener('click', function(){ show(n); }); pager.appendChild(b);
+        })(n);
+      }
+      var nb = document.createElement('button'); nb.type = 'button'; nb.innerHTML = '&#8250;'; nb.addEventListener('click', function(){ show(amSlide + 1); }); pager.appendChild(nb);
+      holder.appendChild(pager); holder.appendChild(panel); show(amSlide);
+    }
     var cta = document.getElementById('am-cta'), src = amCard.querySelector('a.btn');
     if(src){ cta.href = src.getAttribute('href'); cta.innerHTML = amGet('a.btn'); cta.style.display = ''; }
     else { cta.style.display = 'none'; }
   }
+  function amJournalCards(){
+    var cs = Array.prototype.slice.call(document.querySelectorAll('#journal .content-card'));
+    return cs.map(function(c,i){ return {c:c,i:i}; }).sort(function(a,b){
+      var x = a.c.getAttribute('data-date') || '', y = b.c.getAttribute('data-date') || '';
+      return x < y ? -1 : x > y ? 1 : b.i - a.i;
+    }).map(function(o){ return o.c; });
+  }
   function amOpen(card){
-    amCard = card; amFill();
+    amCard = card; amSlide = 0; amFill();
     am.classList.add('open'); am.setAttribute('aria-hidden','false');
     document.body.style.overflow = 'hidden';
     var isPick = card.classList.contains('pick-card');
-    var idx = Array.prototype.indexOf.call(document.querySelectorAll(isPick ? '#picks .pick-card' : '#journal .content-card'), card);
+    var idx = (isPick ? Array.prototype.slice.call(document.querySelectorAll('#picks .pick-card')) : amJournalCards()).indexOf(card);
     try{ history.replaceState(null,'','#' + (isPick ? 'pick-' : 'article-') + (idx+1)); }catch(e){}
   }
   function amClose(){
@@ -913,7 +1009,7 @@ Labākais laiks ir sausā sezona, no decembra līdz aprīlim. Vēlaties pāris d
   document.getElementById('btn-lv').addEventListener('click', amFill);
   var amHash = location.hash.match(/^#(article|pick)-(\d+)$/);
   if(amHash){
-    var amCards = document.querySelectorAll(amHash[1] === 'pick' ? '#picks .pick-card' : '#journal .content-card');
+    var amCards = amHash[1] === 'pick' ? document.querySelectorAll('#picks .pick-card') : amJournalCards();
     var target = amCards[parseInt(amHash[2],10) - 1];
     if(target){ target.classList.remove('card-hidden'); amOpen(target); }
   }
